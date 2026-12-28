@@ -1,7 +1,7 @@
-# Python for slab: its files, its projects and its language server
+# Python for zunk: its files, its projects and its language server
 
-use slab.file
-use slab.language
+use zunk.file
+use zunk.language
 
 # have the server look up packages in the project's virtual environment, which it does not find by
 # itself. every import of an installed package would be an error
