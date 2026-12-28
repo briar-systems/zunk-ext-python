@@ -1,0 +1,26 @@
+{
+    "language": "python",
+    "file": "main.py",
+    "definition": {
+        "of": "= one",
+        "in": "one.py"
+    },
+    "symbol": {
+        "query": "one",
+        "in": "one.py"
+    },
+    "mistakes": [
+        {
+            "path": "main.py",
+            "old": "n: int",
+            "new": "n: str",
+            "said": "not assignable"
+        },
+        {
+            "path": "one.py",
+            "old": "def one()",
+            "new": "def gone()",
+            "said": "unknown import symbol"
+        }
+    ]
+}

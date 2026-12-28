@@ -1,0 +1,12 @@
+name     = "python"
+version  = "0.1.0"
+about    = "Python language support"
+requires = ["lsp"]
+
+[setting.server]
+about   = "The language server's program."
+default = "pyright-langserver"
+
+[grant]
+read = ["."]
+run  = ["$server"]

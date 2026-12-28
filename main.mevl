@@ -1,0 +1,39 @@
+# Python for slab: its files, its projects and its language server
+
+use slab.file
+use slab.language
+
+# have the server look up packages in the project's virtual environment, which it does not find by
+# itself. every import of an installed package would be an error
+# ---
+# ret: its options, {} when the project has none
+fun environment_options() rec do
+    for folder in [".venv", "venv"] do
+        if file.hash("{folder}/pyvenv.cfg") != nil do
+            var path: str = "{folder}/bin/python"
+            try do
+                file.list("{folder}/Scripts")
+                path = "{folder}/Scripts/python.exe"
+            end
+            ret { python: { pythonPath: path } }
+        end
+    end
+    ret {}
+end
+
+language.add(language.language{
+    name: "python",
+    title: "Python",
+    files: { py: "python", pyi: "python" },
+    projects: [
+        language.project{ file: "pyrightconfig.json", check: "pyright" },
+        language.project{ file: "pyproject.toml", check: "pyright" },
+        language.project{ file: "setup.py", check: "" },
+        language.project{ file: "requirements.txt", check: "" }
+    ],
+    arguments: ["--stdio"],
+    options: environment_options(),
+    timeout: 60,
+    runs: "Runs the Python interpreter to learn where packages are, which is the one in .venv or venv when the project has it. No other code of the project runs",
+    install: "Install it with: npm install -g pyright"
+})
